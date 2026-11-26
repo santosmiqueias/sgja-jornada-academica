@@ -2,6 +2,10 @@
 
 Site oficial da **VI Jornada Acadêmica da UNINASSAU Teresina** (09 e 10 de dezembro de 2026).
 Resolve a dor do cliente (Prof. Edson): acabar com Google Forms e listas de papel, e unificar
+
+🔗 **Acesse:** https://santosmiqueias.github.io/sgja-jornada-academica/
+
+![Página inicial da VI Jornada Acadêmica](docs/telas/inicio.jpg)
 **Inscrição → Check-in → Certificado** num só sistema.
 
 | Módulo | Página | O que faz |
