@@ -97,3 +97,7 @@ docs/                      arquitetura, Kanban, plano de testes, roteiro do pitc
 - Login com Google no check-in: [`docs/login-google.md`](docs/login-google.md)
 - Lembretes por WhatsApp: [`docs/whatsapp.md`](docs/whatsapp.md)
 - Squad 5 (QA, deploy e pitch): [`docs/testes-qa.md`](docs/testes-qa.md) e [`docs/pitch.md`](docs/pitch.md)
+
+## Licença
+
+Código sob a licença [MIT](LICENSE). O nome e as marcas da UNINASSAU pertencem à instituição.
