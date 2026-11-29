@@ -10,15 +10,9 @@
 }
 [data-bs-theme="dark"] { --sombra-3d: 0 18px 40px -16px rgba(0, 0, 0, .7); --borda-tecla: #0b2e7a; }
 
-/* ---------- Cartões com inclinação 3D (segue o mouse) ---------- */
-.tilt-3d {
-  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%; --brilho: 0;
-  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
-  transform-style: preserve-3d;
-  transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .4s ease;
-  will-change: transform;
-}
-.tilt-3d.tilt-ativo { transition: transform .08s linear, box-shadow .3s ease; box-shadow: var(--sombra-3d); }
+/* ---------- Cartões com inclinação 3D (o GSAP gira; aqui só o brilho e a profundidade) ---------- */
+.tilt-3d { --gx: 50%; --gy: 50%; --brilho: 0; transform-style: preserve-3d; will-change: transform; }
+.tilt-3d:hover { box-shadow: var(--sombra-3d); }
 /* Reflexo de luz que acompanha o ponteiro */
 .tilt-3d::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
@@ -30,7 +24,7 @@
 .tilt-3d .passo, .tilt-3d .icone-redondo, .tilt-3d .cartao-numero-icone, .tilt-3d .atalho-icone, .tilt-3d .doacao-icone {
   transform: translateZ(28px); transition: transform .5s cubic-bezier(.2, .8, .2, 1);
 }
-.tilt-3d.tilt-ativo .passo, .tilt-3d.tilt-ativo .cartao-numero-icone, .tilt-3d.tilt-ativo .atalho-icone { transform: translateZ(46px); }
+.tilt-3d:hover .passo, .tilt-3d:hover .cartao-numero-icone, .tilt-3d:hover .atalho-icone { transform: translateZ(46px); }
 .tilt-3d .passo-titulo, .tilt-3d .cartao-numero-valor, .tilt-3d h3 { transform: translateZ(16px); }
 
 /* ---------- Passos 1–4: moeda 3D que gira ---------- */
@@ -149,21 +143,25 @@
 }
 .ingresso img { transform: translateZ(30px); }
 
-/* ---------- Entrada das seções ao rolar a página ---------- */
-.efeitos-3d .revelar-3d {
-  opacity: 0; transform: perspective(1100px) rotateX(16deg) translateY(36px);
-  transform-origin: 50% 0;
-  transition: opacity .7s ease, transform .8s cubic-bezier(.2, .8, .2, 1);
-  transition-delay: var(--atraso, 0s);
-}
-.efeitos-3d .revelar-3d.revelado { opacity: 1; transform: none; }
-/* Depois de aparecer, devolve o controle ao efeito de inclinação */
-.efeitos-3d .revelar-3d.revelado.tilt-3d { transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .4s ease; }
-.efeitos-3d .revelar-3d.revelado.tilt-3d.tilt-ativo { transition: transform .08s linear, box-shadow .3s ease; }
+/* ---------- Janelas (modais): a entrada em 3D é feita pelo GSAP ---------- */
+.efeitos-3d .modal.fade .modal-dialog { transition: none; }
 
-/* ---------- Janelas (modais) entram em 3D ---------- */
-.modal.fade .modal-dialog { transform: perspective(1200px) rotateX(-14deg) translateY(-24px) scale(.96); transform-origin: 50% 0; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
-.modal.show .modal-dialog { transform: none; }
+.sem-transicao { transition: none !important; }
+/* ---------- GSAP: estado inicial, barra de progresso, títulos e linhas ---------- */
+/* Esconde o topo só até a animação de abertura assumir (o tema.js libera sozinho em 2,5 s se algo falhar) */
+.gsap-preparando .hero .container, .gsap-preparando .cabecalho-pagina > .container, .gsap-preparando .cabecalho-pagina + .container { visibility: hidden; }
+.barra-progresso { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 1090; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--amarelo), #ffdd55 60%, #fff3b0); box-shadow: 0 0 10px rgba(245, 196, 0, .6); pointer-events: none; }
+.navbar { transition: box-shadow .3s ease, background-color .3s ease; }
+.navbar.rolou { box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .55) !important; }
+.secao-titulo::after { transform: scaleX(var(--linha, 1)); transform-origin: 0 50%; }
+.text-center .secao-titulo::after, .secao-titulo.text-center::after { transform-origin: 50% 50%; }
+.faixa-titulo-texto { text-wrap: wrap; }
+.timeline-dia { position: relative; border-left-color: transparent; }
+.timeline-dia::before { content: ""; position: absolute; left: -4px; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: var(--amarelo);
+  transform: scaleY(var(--linha, 1)); transform-origin: 50% 0; }
+/* Máscaras do SplitText não podem cortar acentos */
+.hero h1 [class*="mask"], .cabecalho-pagina h1 [class*="mask"] { padding-bottom: .08em; margin-bottom: -.08em; }
 
 /* ---------- Painel da organização ---------- */
 .painel-lateral { perspective: 700px; }
@@ -180,13 +178,13 @@
 
 /* ---------- Acessibilidade: sem movimento para quem pediu ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .tilt-3d, .tilt-3d.tilt-ativo, .efeitos-3d .revelar-3d, .modal.fade .modal-dialog, .atividade:hover, .lateral-link:hover,
+  .tilt-3d, .atividade:hover, .lateral-link:hover,
   .tabela-painel tbody tr:hover, .navbar-brand:hover .marca-logo img, .local-pino:hover { transform: none !important; }
   .cubo-3d, .anel-3d, .passo, .local-pino i, .doacao-icone i, .accordion-collapse { animation: none !important; }
-  .efeitos-3d .revelar-3d { opacity: 1; }
   .tilt-3d::after { display: none; }
 }
 @media print {
   .cena-3d { display: none !important; }
-  .tilt-3d, .revelar-3d { transform: none !important; opacity: 1 !important; }
+  .tilt-3d { transform: none !important; }
+  .barra-progresso { display: none !important; }
 }

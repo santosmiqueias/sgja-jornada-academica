@@ -31,6 +31,14 @@
   }
 
   aplicar();
+  // Animações (GSAP): esconde o topo da página até a abertura começar, para não "piscar".
+  // Se o script de animação não rodar, libera sozinho em 2,5 s.
+  try {
+    if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      document.documentElement.classList.add("gsap-preparando");
+      setTimeout(() => document.documentElement.classList.remove("gsap-preparando"), 2500);
+    }
+  } catch (_) {}
   // No modo "sistema", acompanha quando o aparelho troca sozinho (ex.: modo escuro automático à noite).
   if (midia) {
     const aoMudar = () => { if (lerEscolha() === "sistema") aplicar(); };
