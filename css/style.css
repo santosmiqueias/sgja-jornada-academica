@@ -118,7 +118,7 @@ fieldset > legend.form-label { float: none; width: auto; padding: 0; margin-bott
 .lista-chamada .form-check-input { width: 1.6em; height: 1.6em; cursor: pointer; }
 .lista-chamada tr.presente { background: rgba(25, 135, 84, .07); }
 .lista-chamada td { vertical-align: middle; }
-#leitor { max-width: 420px; margin: 0 auto; }
+#leitor { max-width: 420px; width: 100%; margin: 0 auto; }
 .nav-pills .nav-link.active { background: var(--navy); }
 .nav-pills .nav-link { color: var(--destaque); font-weight: 600; }
 
